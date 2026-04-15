@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EliteJersey MX — Jerseys de Fútbol Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #00c853;
+    --green-dark: #009624;
+    --green-dim: #00c85322;
+    --black: #0a0a0a;
+    --dark: #111111;
+    --card: #181818;
+    --card2: #1f1f1f;
+    --border: #2a2a2a;
+    --text: #f0f0f0;
+    --muted: #888;
+    --white: #fff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.7rem;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--green); }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.85rem; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+  .nav-wa {
+    background: #25D366;
+    color: var(--white) !important;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 6px;
+    transition: background .2s;
+  }
+  .nav-wa:hover { background: #1ebe5a !important; color: var(--white) !important; }
+  .hamburger { display: none; cursor: pointer; }
+  .hamburger div { width: 22px; height: 2px; background: var(--white); margin: 5px 0; transition: .3s; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    background: radial-gradient(ellipse at 50% 0%, rgba(0,200,83,0.12) 0%, transparent 65%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,0.015) 40px, rgba(255,255,255,0.015) 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.015) 40px, rgba(255,255,255,0.015) 41px);
+    pointer-events: none;
+  }
+  .hero-badge {
+    background: var(--green-dim);
+    border: 1px solid var(--green);
+    color: var(--green);
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 20px;
+    margin-bottom: 1.5rem; display: inline-block;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 .accent { color: var(--green); display: block; }
+  .hero p {
+    font-size: 1.1rem; color: var(--muted);
+    max-width: 560px; margin: 0 auto 2rem;
+    font-weight: 300;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+  }
+  .btn-primary {
+    background: var(--green); color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1rem;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 14px 32px; border-radius: 6px;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background .2s, transform .15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: #1ebe5a; transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1rem;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 14px 32px; border-radius: 6px;
+    text-decoration: none; cursor: pointer;
+    transition: border-color .2s, transform .15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { border-color: var(--green); color: var(--green); transform: translateY(-1px); }
+  .hero-stats {
+    margin-top: 4rem;
+    display: flex; gap: 3rem; flex-wrap: wrap; justify-content: center;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem; color: var(--green);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ── SECTION ── */
+  section { padding: 5rem 2rem; }
+  .section-header { text-align: center; margin-bottom: 3rem; }
+  .section-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .section-header h2 span { color: var(--green); }
+  .section-header p { color: var(--muted); font-size: 1rem; font-weight: 300; }
+
+  /* ── CATEGORIES GRID ── */
+  .categories-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+  }
+  .cat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    display: flex; flex-direction: column;
+    transition: border-color .25s, transform .25s, box-shadow .25s;
+    cursor: pointer;
+  }
+  .cat-card:hover {
+    border-color: var(--green);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,200,83,0.15);
+  }
+  .cat-header {
+    padding: 1.5rem 1.5rem 1rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .cat-icon {
+    width: 52px; height: 52px; border-radius: 10px;
+    background: var(--green-dim);
+    border: 1px solid var(--green);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; flex-shrink: 0;
+  }
+  .cat-info { flex: 1; }
+  .cat-info h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--white); letter-spacing: 0.5px;
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+  }
+  .cat-info p {
+    font-size: 0.82rem; color: var(--muted);
+    line-height: 1.4;
+  }
+  .cat-links {
+    padding: 0 1.5rem 1.5rem;
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .cat-link-btn {
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--green);
+    background: var(--green-dim);
+    border: 1px solid rgba(0,200,83,0.3);
+    padding: 5px 12px; border-radius: 20px;
+    text-decoration: none;
+    transition: background .2s;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .cat-link-btn:hover { background: rgba(0,200,83,0.2); }
+  .cat-footer {
+    margin-top: auto;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .cat-cta {
+    font-size: 0.82rem; color: var(--green);
+    font-weight: 600; letter-spacing: 0.5px;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .cat-badge {
+    font-size: 0.7rem; font-weight: 700;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 3px 10px; border-radius: 20px;
+    letter-spacing: 0.5px; text-transform: uppercase;
+  }
+
+  /* ── FEATURED BANNER ── */
+  .featured-banner {
+    max-width: 1200px; margin: 0 auto 3rem;
+    background: linear-gradient(135deg, #0d2b0d 0%, #0a1a0a 50%, #001a00 100%);
+    border: 1px solid rgba(0,200,83,0.3);
+    border-radius: 16px;
+    padding: 2.5rem;
+    display: flex; align-items: center; gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .featured-banner-icon { font-size: 3.5rem; }
+  .featured-banner-text { flex: 1; min-width: 200px; }
+  .featured-banner-text h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; letter-spacing: 1px;
+    color: var(--white); margin-bottom: 0.4rem;
+  }
+  .featured-banner-text p { color: #aaa; font-size: 0.95rem; }
+
+  /* ── HOW IT WORKS ── */
+  #como-pedir { background: var(--dark); }
+  .steps {
+    max-width: 900px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+  .step-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.8rem 1.5rem;
+    text-align: center;
+    transition: border-color .2s;
+  }
+  .step-card:hover { border-color: var(--green); }
+  .step-num {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--black);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+  }
+  .step-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+  .step-card h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    letter-spacing: 0.5px; text-transform: uppercase;
+    color: var(--white); margin-bottom: 0.5rem;
+  }
+  .step-card p { font-size: 0.85rem; color: var(--muted); }
+
+  /* ── CTA WHATSAPP SECTION ── */
+  .wa-section {
+    max-width: 700px; margin: 0 auto;
+    text-align: center;
+    background: linear-gradient(135deg, #0a1f0a, #0d2b0d);
+    border: 1px solid rgba(0,200,83,0.25);
+    border-radius: 20px;
+    padding: 3.5rem 2rem;
+  }
+  .wa-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+  .wa-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem; letter-spacing: 2px;
+    color: var(--white); margin-bottom: 0.75rem;
+  }
+  .wa-section p { color: var(--muted); font-size: 1rem; margin-bottom: 1.75rem; }
+  .wa-big-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #25D366; color: var(--white);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem; letter-spacing: 2px;
+    padding: 16px 40px; border-radius: 8px;
+    text-decoration: none;
+    transition: background .2s, transform .15s;
+  }
+  .wa-big-btn:hover { background: #1ebe5a; transform: translateY(-2px); }
+  .wa-number { font-size: 0.85rem; color: var(--muted); margin-top: 1rem; font-weight: 300; }
+
+  /* ── FLOATING WA BTN ── */
+  .wa-float {
+    position: fixed; bottom: 24px; right: 24px; z-index: 200;
+    background: #25D366;
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+    transition: transform .2s, box-shadow .2s;
+    animation: wa-pulse 2.5s ease-in-out infinite;
+  }
+  .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.7); animation: none; }
+  @keyframes wa-pulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+    50% { box-shadow: 0 4px 32px rgba(37,211,102,0.8); }
+  }
+  .wa-float svg { width: 30px; height: 30px; fill: white; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  footer .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem; color: var(--white);
+    letter-spacing: 2px; margin-bottom: 0.5rem;
+  }
+  footer .footer-logo span { color: var(--green); }
+
+  /* ── MOBILE NAV ── */
+  .mobile-menu {
+    display: none;
+    position: fixed; top: 64px; left: 0; right: 0; z-index: 99;
+    background: rgba(10,10,10,0.98);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    flex-direction: column; gap: 1rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: var(--muted); text-decoration: none;
+    font-size: 1rem; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .mobile-menu a:last-child { border: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+    .nav-wa-desktop { display: none; }
+    .hamburger { display: block; }
+    .hero h1 { font-size: 3.5rem; }
+    .featured-banner { flex-direction: column; text-align: center; }
+    .steps { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .steps { grid-template-columns: 1fr; }
+    .categories-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/528136396367" target="_blank" class="wa-float" title="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">Elite<span>Jersey</span> MX</div>
+  <ul class="nav-links">
+    <li><a href="#categorias">Categorías</a></li>
+    <li><a href="#como-pedir">Cómo Pedir</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="https://wa.me/528136396367" target="_blank" class="nav-wa nav-wa-desktop">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    WhatsApp
+  </a>
+  <div class="hamburger" onclick="toggleMenu()" id="ham">
+    <div></div><div></div><div></div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#categorias" onclick="toggleMenu()">Categorías</a>
+  <a href="#como-pedir" onclick="toggleMenu()">Cómo Pedir</a>
+  <a href="#contacto" onclick="toggleMenu()">Contacto</a>
+  <a href="https://wa.me/528136396367" target="_blank" style="color:#25D366 !important;">WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">⚽ Envíos a todo México</div>
+  <h1>
+    Jerseys de
+    <span class="accent">Fútbol</span>
+    Premium
+  </h1>
+  <p>Catálogo completo de jerseys auténticos: Liga MX, Europa, NBA, NFL, selecciones y más. Precios de mayoreo, calidad garantizada.</p>
+  <div class="hero-btns">
+    <a href="#categorias" class="btn-primary">⚽ Ver Catálogo</a>
+    <a href="https://wa.me/528136396367" target="_blank" class="btn-secondary">💬 Pedir por WhatsApp</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Estilos disponibles</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">15</div>
+      <div class="stat-label">Categorías</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">24h</div>
+      <div class="stat-label">Respuesta rápida</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categorias">
+  <div class="section-header fade-in">
+    <h2>Nuestro <span>Catálogo</span></h2>
+    <p>Haz clic en cualquier categoría para ver los modelos disponibles</p>
+  </div>
+
+  <div class="featured-banner fade-in">
+    <div class="featured-banner-icon">🌍</div>
+    <div class="featured-banner-text">
+      <h3>Gama Completa — Todos los Estilos</h3>
+      <p>Navega nuestro catálogo más amplio con cientos de jerseys de clubes y selecciones de todo el mundo.</p>
+    </div>
+    <a href="https://x.yupoo.com/photos/1022669895/albums?tab=gallery" target="_blank" class="btn-primary">Ver Catálogo Completo →</a>
+  </div>
+
+  <div class="categories-grid">
+
+    <!-- Camisetas de Jugador -->
+    <div class="cat-card fade-in">
+      <div class="cat-header">
+        <div class="cat-icon">👕</div>
+        <div class="cat-info">
+          <h3>Camisetas de Jugador</h3>
+          <p>Jerseys oficiales de tus jugadores y equipos favoritos de las mejores ligas del mundo.</p>
+        </div>
+      </div>
+      <div class="cat-links">
+        <a href="https://bufan188.x.yupoo.com/albums?tab=gallery" target="_blank" class="cat-link-btn">📂 Ver Catálogo</a>
+      </div>
+      <div class="cat-footer">
+        <span class="cat-cta">Ver modelos →</span>
+        <span class="cat-badge">Fútbol</span>
+      </div>
+    </div>
+
+    <!-- Camiseta Retro -->
+    <div class="cat-card fade-in">
+      <div class="cat-header">
+        <div class="cat-icon">🏆</div>
+        <div class="cat-info">
+          <h3>Camiseta Retro</h3>
+          <p>Ediciones clásicas e históricas de los equipos más icónicos. Ideal para coleccionistas.</p>
+        </div>
+      </div>
+      <div class="cat-links">
+        <a href="https://huiliyuan.x.yupoo.com/albums?tab=gallery" target="_blank" class="cat-link-btn">📂 Ver Retros</a>
+      </div>
+      <div class="cat-footer">
+        <span class="cat-cta">Ver modelos →</span>
+        <span class="cat-badge">Retro</span>
+      </div>
+    </div>
+
+    <!-- Liga MX -->
+    <div class="cat-card fade-in">
+      <div class="cat-header">
+        <div class="cat-icon">🇲🇽</div>
+        <div class="cat-info">
+          <h3>Camiseta Liga MX</h3>
+          <p>Jerseys de todos los equipos del fútbol mexicano: Rayados, Chivas, América, Cruz Azul y más.</p>
+        </div>
+      </div>
+      <div class="cat-links">
+        <a href="https://boshengtiyu.x.yupoo.com/categories/4535452" target="_blank" class="cat-link-btn">📂 Ver Liga MX</a>
+      </div>
+      <div class="cat-footer">
+        <span class="cat-cta">Ver modelos →</span>
+        <span class="cat-badge">México</span>
+      </div>
+    </div>
+
+    <!-- Liga MX Retro -->
+    <div class="cat-card fade-in">
+      <div class="cat-header">
+        <div class="cat-icon">⭐</div>
+        <div class="cat-info">
+          <h3>Liga Mexicana Retro</h3>
+          <p>Ediciones históricas de los grandes clubes mexicanos. Dos catálogos disponibles.</p>
+        </div>
+      </div>
+      <div class="cat-links">
+        <a href="https://2707499085.x.yupoo.com/categories" target="_blank" class="cat-link-btn">📂 Catálogo 1</a>
+        <a href="https://yuebojersey.x.yupoo.com/" target="_blank" class="cat-link-btn">📂 Catálogo 2</a>
+      </div>
+      <div class="cat-footer">
+        <span class="cat-cta">Ver modelos →</span>
+        <span class="cat-badge">MX Retro</span>
+      </div>
+    </div>
+
+    <!-- Camiseta de Mujer -->
+    <div class="cat-card fade-in">
+      <div class="cat-header">
+        <div class="cat-icon">👩</div>
+        <div class="cat-info">
+          <h3>Camiseta de Mujer</h3>
+          <p>Diseños especiales con corte femenino. Jerseys de fútbol para ellas, con estilo y comodidad.</p>
+        </div>
+      </div>
+      <div class="cat-links">
+        <a href="https://linrikunkkk.x.yupoo.com/" target="_blank" class="cat-link-btn">📂 Catálogo 1</a>
+        <a href="https://bomandi.x.yupoo.com/albums?tab=gallery" target="_blank" class="cat-link-btn">📂 Catálogo 2</a>
+      </div>
+      <div class="cat-footer">
+        <span class="cat-cta">Ver modelos →</span>
+        <span class="cat-badge">Mujer</span>
+      </div>
+    </div>
+
+    <!-- Conjunto para Adultos -->
+    <div class="cat-card fade-in">
+      <div class="cat-header">
+        <div class="cat-icon">🧑‍🤝‍🧑</div>
+        <div class="cat-info">
+          <h3>Conjunto para Adultos</h3>
+          <p>Sets completos: jersey + short. Perfectos para armar tu equipo o regalar un uniforme completo.</p>
+        </div>
+      </div>
+      <div class="cat-links">
+        <a href="https://879322886k.x.yupoo.com/categories" target="_blank" class="cat-link-btn">📂 Ver Conjuntos</a>
+      </div>
+      <div class="cat-footer">
+        <span class="cat-cta">Ver modelos →</span>
+        <span class="cat-badge">Sets</span>
+      </div>
+    </div>
+
+    <!-- Ropa para Niños -->
+    <div class="cat-card fade-in">
+      <div class="cat-header">
+        <div class="cat-icon">👦</div>
+        <div class="cat-info">
+          <h3>Ropa para Niños</h3>
+          <p>Tallas infantiles de los equipos favoritos de los más pequeños. ¡Para que vistan como sus ídolos!</p>
+        </div>
+      </div>
+      <div class="cat-links">
+        <a href="https://abc-tz.x.yupoo.com/albums?tab=gallery" target="_blank" class="cat-link-btn">📂 Ver Niños</a>
+      </div>
+      <div class="cat-footer">
+        <span class="cat-cta">Ver modelos →</span>
+        <span class="cat-badge">Kids</span>
+      </div>
+    </div>
+
+    <!-- Chándal -->
+    <div class="cat-card fade-in">
+      <div class="cat-header">
+        <div class="cat-icon">🏃</div>
+        <div class="cat-info">
+          <h3>Chándal / Sudadera</h3>
+          <p>Pants y conjuntos deportivos de entrenamiento. Cómodos, ideales para el día a día o el gym.</p>
+        </div>
+      </div>
+      <div class="cat-links">
+        <a href="https://dongshanstore.x.yupoo.com/categories/" target="_blank" class="cat-link-btn">📂 Ver Chándales</a>
+      </div>
+      <div class="cat-footer">
+        <span class="cat-cta">Ver modelos →</span>
+        <span class="cat-badge">Sportwear</span>
+      </div>
+    </div>
+
+    <!-- NBA / NFL / MLB -->
+    <div class="cat-card fade-in">
+      <div class="cat-header">
+        <div class="cat-icon">🏀</div>
+        <div class="cat-info">
+          <h3>NBA / NFL / MLB</h3>
+          <p>Jerseys de basquetbol, fútbol americano y béisbol de las ligas profesionales de EE.UU.</p>
+        </div>
+      </div>
+      <div class="cat-links">
+        <a href="https://mingfei888.x.yupoo.com/categories" target="_blank" class="cat-link-btn">📂 Catálogo 1</a>
+        <a href="https://xingkong-sports.x.yupoo.com/albums" target="_blank" class="cat-link-btn">📂 Catálogo 2</a>
+      </div>
+      <div class="cat-footer">
+        <span class="cat-cta">Ver modelos →</span>
+        <span class="cat-badge">USA Sports</span>
+      </div>
+    </div>
+
+    <!-- Rugby / F1 -->
+    <div class="cat-card fade-in">
+      <div class="cat-header">
+        <div class="cat-icon">🏎️</div>
+        <div class="cat-info">
+          <h3>Rugby &amp; Fórmula 1</h3>
+          <p>Uniformes oficiales de equipos de rugby internacional y overoles / polos de escuderías de F1.</p>
+        </div>
+      </div>
+      <div class="cat-links">
+        <a href="https://yiyisports2016.x.yupoo.com/categories/" target="_blank" class="cat-link-btn">📂 Ver Rugby &amp; F1</a>
+      </div>
+      <div class="cat-footer">
+        <span class="cat-cta">Ver modelos →</span>
+        <span class="cat-badge">Otros</span>
+      </div>
+    </div>
+
+    <!-- Mercancía de Fútbol -->
+    <div class="cat-card fade-in">
+      <div class="cat-header">
+        <div class="cat-icon">🛍️</div>
+        <div class="cat-info">
+          <h3>Mercancía de Fútbol</h3>
+          <p>Accesorios, souvenirs y artículos deportivos oficiales para completar tu colección futbolera.</p>
+        </div>
+      </div>
+      <div class="cat-links">
+        <a href="https://meika1.x.yupoo.com/categories" target="_blank" class="cat-link-btn">📂 Ver Mercancía</a>
+      </div>
+      <div class="cat-footer">
+        <span class="cat-cta">Ver modelos →</span>
+        <span class="cat-badge">Accesorios</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW TO ORDER -->
+<section id="como-pedir">
+  <div class="section-header fade-in">
+    <h2>¿Cómo <span>Pedir?</span></h2>
+    <p>Proceso sencillo y rápido. En 3 pasos tienes tu jersey.</p>
+  </div>
+  <div class="steps">
+    <div class="step-card fade-in">
+      <div class="step-num">1</div>
+      <div class="step-icon">🔍</div>
+      <h4>Elige tu Jersey</h4>
+      <p>Navega el catálogo, encuentra el modelo que quieres y toma nota del nombre o número.</p>
+    </div>
+    <div class="step-card fade-in">
+      <div class="step-num">2</div>
+      <div class="step-icon">💬</div>
+      <h4>Contáctanos</h4>
+      <p>Escríbenos por WhatsApp indicando el jersey, talla y cantidad. Te respondemos al momento.</p>
+    </div>
+    <div class="step-card fade-in">
+      <div class="step-num">3</div>
+      <div class="step-icon">📦</div>
+      <h4>Pago y Envío</h4>
+      <p>Confirmamos disponibilidad, acuerdas el pago y tu pedido llega a tu puerta.</p>
+    </div>
+    <div class="step-card fade-in">
+      <div class="step-num">4</div>
+      <div class="step-icon">⚽</div>
+      <h4>¡Listo!</h4>
+      <p>Recibe tu jersey premium y luce como un campeón. Envíos a todo México.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / WHATSAPP CTA -->
+<section id="contacto">
+  <div class="wa-section fade-in">
+    <div class="wa-icon">💬</div>
+    <h2>¿Tienes Dudas?</h2>
+    <p>Escríbenos directamente por WhatsApp. Te atendemos con gusto, resolvemos tus preguntas y te ayudamos a elegir el jersey perfecto.</p>
+    <a href="https://wa.me/528136396367" target="_blank" class="wa-big-btn">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chatear Ahora
+    </a>
+    <div class="wa-number">+52 813 639 6367</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Elite<span>Jersey</span> MX</div>
+  <p>Jerseys de fútbol premium · Envíos a todo México</p>
+  <p style="margin-top: 0.75rem;">
+    <a href="https://wa.me/528136396367" target="_blank" style="color:#25D366; text-decoration:none; font-weight:600;">💬 WhatsApp: +52 813 639 6367</a>
+  </p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
